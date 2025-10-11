@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const DietForm = () => {
-  const theme = useSelector((state) => state.theme.theme); 
+  
   const [formData, setFormData] = useState({
     height: "",
     weight: "",
@@ -16,13 +16,7 @@ const DietForm = () => {
   const navigate = useNavigate();
 
   
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
+  
 
   const handleChange = (e) => {
     const value = e.target.value;

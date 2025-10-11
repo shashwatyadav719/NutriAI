@@ -4,21 +4,11 @@ import { useSelector } from "react-redux";
 import api from "../api/axios";
 
 const DietPlan = () => {
-  const theme = useSelector((state) => state.theme.theme); 
   const { state } = useLocation(); 
   const [plan, setPlan] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const hasFetched = useRef(false);
-
-  // Apply dark mode class to <html>
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
 
   useEffect(() => {
     if (hasFetched.current) return; 

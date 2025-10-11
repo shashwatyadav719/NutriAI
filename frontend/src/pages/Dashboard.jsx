@@ -3,18 +3,12 @@ import { useSelector } from "react-redux";
 import api from "../api/axios";
 
 const Dashboard = () => {
-  const theme = useSelector((state) => state.theme.theme); 
+  
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
 
   
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
+  
 
   useEffect(() => {
     const fetchPlans = async () => {

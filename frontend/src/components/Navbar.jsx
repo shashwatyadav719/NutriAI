@@ -1,16 +1,15 @@
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../store/authSlice";
-import { toggleTheme } from "../store/themeSlice";
+import { ThemeContext } from "../context/ThemeContext";
+import { useContext } from "react";
 
 export default function Navbar() {
   const token = useSelector((state) => state.auth.token);
-  const theme = useSelector((state) => state.theme.theme); 
   const dispatch = useDispatch();
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
-  const handleToggle = () => {
-    dispatch(toggleTheme());
-  };
+  
 
   return (
     <nav className="bg-green-600 dark:bg-gray-900 text-white shadow-md px-8 py-4 flex justify-between items-center sticky top-0 z-50 transition-colors duration-300">
@@ -79,7 +78,7 @@ export default function Navbar() {
 
         
         <button
-          onClick={handleToggle}
+          onClick={toggleTheme}
           className="px-3 py-1 rounded-full bg-white text-green-700 dark:bg-gray-700 dark:text-yellow-300 font-semibold hover:opacity-90 transition"
         >
           {theme === "light" ? "🌙 Dark" : "☀️ Light"}

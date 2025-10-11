@@ -1,30 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { forgotPassword } from "../api/authApi"; // API call to /forgot-password
-import { useSelector } from "react-redux";
+import { forgotPassword } from "../api/authApi"; 
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
-  const theme = useSelector((state) => state.theme.theme);
 
   const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
+  const [error, setError] = useState(""); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");   
     try {
       await forgotPassword({ email });
-      alert("OTP sent to your email");
-      navigate("/reset-password", { state: { email } }); // pass email to reset page
+      navigate("/reset-password", { state: { email } }); 
     } catch (err) {
-      alert("Failed to send OTP");
+      setError("Invalid Email"); 
       console.error(err);
     }
   };
@@ -44,9 +35,13 @@ const ForgotPassword = () => {
             className="p-3 border rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-green-400 transition-colors duration-300"
             required
           />
+
           <button className="bg-green-600 dark:bg-green-700 text-white py-3 rounded-lg shadow hover:bg-green-700 dark:hover:bg-green-800 transition-colors duration-300">
             Send OTP
           </button>
+
+          
+          {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
         </form>
       </div>
     </div>

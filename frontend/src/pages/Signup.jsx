@@ -1,25 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signupUser, loginUser } from "../api/authApi";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { login } from "../store/authSlice";
 
 const Signup = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const theme = useSelector((state) => state.theme.theme); 
 
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
+  const [error, setError] = useState(""); 
 
   const handleUsername = (e) => setUsername(e.target.value);
   const handleEmail = (e) => setEmail(e.target.value);
@@ -27,18 +19,21 @@ const Signup = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError(""); 
     try {
       const signupRes = await signupUser({ username, email, password });
       const loginRes = await loginUser({ email, password });
+
       if (loginRes.access_token) {
         dispatch(login(loginRes.access_token));
         navigate("/", { replace: true });
       } else {
-        console.log("Login failed after signup!");
+        setError("Login failed after signup!");
       }
     } catch (err) {
+      
+      setError("Signup failed. Please try again.");
       console.error(err);
-      console.log("Signup or login failed!");
     }
   };
 
@@ -76,6 +71,9 @@ const Signup = () => {
           <button className="bg-green-600 dark:bg-green-700 text-white py-3 rounded-lg shadow hover:bg-green-700 dark:hover:bg-green-800 transition-colors duration-300">
             Signup
           </button>
+
+          
+          {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
         </form>
         <p className="text-center mt-4 text-green-700 dark:text-green-300">
           Already have an account?{" "}

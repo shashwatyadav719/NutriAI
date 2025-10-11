@@ -12,7 +12,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 def login(form_data:UserLogin,db:Session=Depends(get_db)):
     user = get_user_by_email(db,form_data.email)
 
-    if not user or not verify_password(form_data.password,user.password):           # username and email is same OAuth2PasswordRequestForm dont have email so we used this
+    if not user or not verify_password(form_data.password,user.password):           
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
     access_token = create_access_token({"sub":user.email})

@@ -1,22 +1,9 @@
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
-import { toggleTheme } from "../store/themeSlice";
-import { useEffect } from "react";
 
 export default function Home() {
   const token = useSelector((state) => state.auth.token);
-  const theme = useSelector((state) => state.theme.theme);
-  const dispatch = useDispatch();
-
-  
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
 
   return (
     <div className="flex flex-col min-h-screen overflow-x-hidden bg-gradient-to-br from-green-100 to-green-200 dark:from-gray-900 dark:to-black transition-colors duration-300">

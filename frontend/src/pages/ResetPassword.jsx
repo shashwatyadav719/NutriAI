@@ -1,33 +1,24 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { resetPassword } from "../api/authApi"; // API call to /reset-password
-import { useSelector } from "react-redux";
+import { resetPassword } from "../api/authApi"; 
 
 const ResetPassword = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const theme = useSelector((state) => state.theme.theme);
 
   const [email, setEmail] = useState(location.state?.email || "");
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
-
-  useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
+  const [error, setError] = useState(""); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError(""); 
     try {
       await resetPassword({ email, otp, new_password: newPassword });
-      alert("Password reset successfully");
-      navigate("/login");
+      navigate("/login"); 
     } catch (err) {
-      alert("Failed to reset password");
+      setError("Invalid OTP"); 
       console.error(err);
     }
   };
@@ -66,6 +57,9 @@ const ResetPassword = () => {
           <button className="bg-green-600 dark:bg-green-700 text-white py-3 rounded-lg shadow hover:bg-green-700 dark:hover:bg-green-800 transition-colors duration-300">
             Reset Password
           </button>
+
+          
+          {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
         </form>
       </div>
     </div>

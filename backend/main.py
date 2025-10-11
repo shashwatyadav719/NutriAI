@@ -2,7 +2,6 @@ from fastapi import FastAPI
 from routers.auth import login,signup,forgetpass
 from database import engine
 import models
-from fastapi.security import OAuth2PasswordBearer
 from fastapi.middleware.cors import CORSMiddleware
 from routers.diet import plan,dietplans
 
@@ -20,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
 
 app.include_router(signup.router)
 app.include_router(login.router)

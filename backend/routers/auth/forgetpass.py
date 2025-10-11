@@ -7,7 +7,6 @@ from database import get_db
 from schema import ForgotPasswordRequest,ResetPasswordRequest
 from sqlalchemy.orm import Session
 from models import User
-from redis_config import redis_client
 from auth_utils import hash_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
